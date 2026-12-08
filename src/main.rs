@@ -24,7 +24,7 @@ fn main() {
         return;
     };
 
-    let Some(pid) = pid.trim().parse::<i32>().ok() else {
+    let Ok(pid) = pid.trim().parse::<i32>() else {
         println!("Couldn't parse Process ID. Make sure It's a valid number.");
         return;
     };
