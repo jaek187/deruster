@@ -44,7 +44,13 @@ impl App {
         loop {
             clear_background(BLACK);
 
-            draw_text(format!("State: {}", self.state), 20.0, 20.0, 30.0, DARKGRAY);
+            draw_text(
+                format!("State: {}", self.state),
+                20.0,
+                20.0,
+                30.0,
+                LIGHTGRAY,
+            );
 
             next_frame().await
         }
