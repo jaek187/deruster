@@ -1,5 +1,3 @@
-use crate::app::AppState::Attached;
-
 pub enum AppState {
     Idle,
     Attached(u32),
@@ -17,7 +15,7 @@ impl App {
     }
 
     pub fn set_target(&mut self, new_process_id: u32) {
-        self.state = Attached(new_process_id);
+        self.state = AppState::Attached(new_process_id);
 
         // we gotta handle it somewhere, either here
         // or in run() loop
