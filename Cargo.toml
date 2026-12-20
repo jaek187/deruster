@@ -6,3 +6,4 @@ edition = "2024"
 [dependencies]
 windows = "0.101.0"
 clap = { version = "4", features = ["derive"] }
+macroquad = "0.4.16"

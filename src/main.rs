@@ -3,6 +3,7 @@ mod launcher;
 
 use launcher::launch_app;
 
-fn main() {
-    launch_app();
+#[macroquad::main("deruster")]
+async fn main() {
+    launch_app().await;
 }

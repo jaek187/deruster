@@ -60,7 +60,7 @@ fn parse_arguments() -> LaunchArguments {
     }
 }
 
-pub fn launch_app() {
+pub async fn launch_app() {
     let launch_args = parse_arguments();
 
     let mut application = app::App::new();
@@ -85,5 +85,5 @@ pub fn launch_app() {
         }
     }
 
-    application.run();
+    application.run().await;
 }
