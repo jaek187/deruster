@@ -1,4 +1,5 @@
 use std::path::PathBuf;
+use std::process::Command;
 
 use clap::{
     Parser,
@@ -60,7 +61,7 @@ fn parse_arguments() -> LaunchArguments {
     }
 }
 
-pub async fn launch_app() {
+pub async fn launch_app() -> std::io::Result<()> {
     let launch_args = parse_arguments();
 
     let mut application = app::App::new();
@@ -80,10 +81,15 @@ pub async fn launch_app() {
             );
 
             // launch exe
+            let child = Command::new(path).spawn()?;
 
             // set_target to exe's pid
+            let pid: u32 = child.id();
+            application.set_target(pid);
         }
     }
 
     application.run().await;
+
+    Ok(())
 }
